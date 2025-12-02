@@ -68,3 +68,29 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+
+
+
+
+import json
+from pymongo import MongoClient
+from bson import ObjectId
+
+client = MongoClient("<YOUR_MONGO_URI>")
+db = client["IDCardDB"]  # choose your project DB
+collection = db["schema_registry"]
+
+with open("Members_refined_1.json") as f:
+    data = json.load(f)
+
+# Add metadata for schema versioning
+data["_id"] = ObjectId()
+data["schemaName"] = "Members"
+data["version"] = "1.0"
+data["createdDate"] = datetime.utcnow()
+
+collection.insert_one(data)
+
+print("Members schema inserted into schema_registry!")
